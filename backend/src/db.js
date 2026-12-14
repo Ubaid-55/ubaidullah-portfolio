@@ -81,6 +81,7 @@ function initDatabase() {
       duration TEXT NOT NULL,
       category TEXT NOT NULL,
       summary TEXT NOT NULL,
+      focus_areas TEXT NOT NULL DEFAULT '[]',
       highlights TEXT NOT NULL,
       sort_order INTEGER NOT NULL DEFAULT 0,
       created_at TEXT NOT NULL DEFAULT (datetime('now'))
@@ -94,6 +95,7 @@ function initDatabase() {
       challenge TEXT NOT NULL DEFAULT '',
       summary TEXT NOT NULL,
       outcome TEXT NOT NULL DEFAULT '',
+      deliverables TEXT NOT NULL DEFAULT '[]',
       tags TEXT NOT NULL,
       featured INTEGER NOT NULL DEFAULT 0,
       sort_order INTEGER NOT NULL DEFAULT 0,
@@ -138,8 +140,10 @@ function initDatabase() {
   `);
 
   // Safe migrations for pre-existing databases
+  ensureColumn('experiences', 'focus_areas', "TEXT NOT NULL DEFAULT '[]'");
   ensureColumn('projects', 'challenge', "TEXT NOT NULL DEFAULT ''");
   ensureColumn('projects', 'outcome', "TEXT NOT NULL DEFAULT ''");
+  ensureColumn('projects', 'deliverables', "TEXT NOT NULL DEFAULT '[]'");
   ensureColumn('skill_groups', 'description', "TEXT NOT NULL DEFAULT ''");
   ensureColumn('certifications', 'description', "TEXT NOT NULL DEFAULT ''");
 
@@ -194,8 +198,8 @@ function seedOrUpgrade() {
     });
 
     const insertExp = db.prepare(
-      `INSERT INTO experiences (role, company, location, period, duration, category, summary, highlights, sort_order)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
+      `INSERT INTO experiences (role, company, location, period, duration, category, summary, focus_areas, highlights, sort_order)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
     );
     SEED_EXPERIENCES.forEach((exp) => {
       insertExp.run(
@@ -206,14 +210,15 @@ function seedOrUpgrade() {
         exp.duration,
         exp.category,
         exp.summary,
+        JSON.stringify(exp.focusAreas || []),
         JSON.stringify(exp.highlights),
         exp.sortOrder
       );
     });
 
     const insertProj = db.prepare(
-      `INSERT INTO projects (title, category, impact, challenge, summary, outcome, tags, featured, sort_order)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
+      `INSERT INTO projects (title, category, impact, challenge, summary, outcome, deliverables, tags, featured, sort_order)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
     );
     SEED_PROJECTS.forEach((proj) => {
       insertProj.run(
@@ -223,6 +228,7 @@ function seedOrUpgrade() {
         proj.challenge || '',
         proj.summary,
         proj.outcome || '',
+        JSON.stringify(proj.deliverables || []),
         JSON.stringify(proj.tags),
         proj.featured ? 1 : 0,
         proj.sortOrder
@@ -345,6 +351,7 @@ function getExperiences() {
     duration: r.duration,
     category: r.category,
     summary: r.summary,
+    focusAreas: safeJsonParse(r.focus_areas, []),
     highlights: safeJsonParse(r.highlights, []),
     sortOrder: r.sort_order
   }));
@@ -355,10 +362,13 @@ function createExperience(payload) {
   const highlights = Array.isArray(payload.highlights)
     ? payload.highlights.map((h) => String(h).trim()).filter(Boolean)
     : [];
+  const focusAreas = Array.isArray(payload.focusAreas)
+    ? payload.focusAreas.map((f) => String(f).trim()).filter(Boolean)
+    : [];
   const result = db
     .prepare(
-      `INSERT INTO experiences (role, company, location, period, duration, category, summary, highlights, sort_order)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
+      `INSERT INTO experiences (role, company, location, period, duration, category, summary, focus_areas, highlights, sort_order)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
     )
     .run(
       payload.role.trim(),
@@ -368,6 +378,7 @@ function createExperience(payload) {
       (payload.duration || '').trim(),
       (payload.category || 'Engineering Leadership').trim(),
       (payload.summary || '').trim(),
+      JSON.stringify(focusAreas),
       JSON.stringify(highlights),
       Number.isFinite(payload.sortOrder) ? payload.sortOrder : maxOrder + 1
     );
@@ -381,10 +392,13 @@ function updateExperience(id, payload) {
   const highlights = Array.isArray(payload.highlights)
     ? payload.highlights.map((h) => String(h).trim()).filter(Boolean)
     : safeJsonParse(existing.highlights, []);
+  const focusAreas = Array.isArray(payload.focusAreas)
+    ? payload.focusAreas.map((f) => String(f).trim()).filter(Boolean)
+    : safeJsonParse(existing.focus_areas, []);
 
   db.prepare(
     `UPDATE experiences
-     SET role = ?, company = ?, location = ?, period = ?, duration = ?, category = ?, summary = ?, highlights = ?
+     SET role = ?, company = ?, location = ?, period = ?, duration = ?, category = ?, summary = ?, focus_areas = ?, highlights = ?
      WHERE id = ?`
   ).run(
     (payload.role ?? existing.role).trim(),
@@ -394,6 +408,7 @@ function updateExperience(id, payload) {
     (payload.duration ?? existing.duration).trim(),
     (payload.category ?? existing.category).trim(),
     (payload.summary ?? existing.summary).trim(),
+    JSON.stringify(focusAreas),
     JSON.stringify(highlights),
     id
   );
@@ -415,6 +430,7 @@ function getProjects() {
     challenge: r.challenge || '',
     summary: r.summary,
     outcome: r.outcome || '',
+    deliverables: safeJsonParse(r.deliverables, []),
     tags: safeJsonParse(r.tags, []),
     featured: Boolean(r.featured),
     sortOrder: r.sort_order
@@ -426,10 +442,13 @@ function createProject(payload) {
   const tags = Array.isArray(payload.tags)
     ? payload.tags.map((t) => String(t).trim()).filter(Boolean)
     : [];
+  const deliverables = Array.isArray(payload.deliverables)
+    ? payload.deliverables.map((d) => String(d).trim()).filter(Boolean)
+    : [];
   const result = db
     .prepare(
-      `INSERT INTO projects (title, category, impact, challenge, summary, outcome, tags, featured, sort_order)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
+      `INSERT INTO projects (title, category, impact, challenge, summary, outcome, deliverables, tags, featured, sort_order)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
     )
     .run(
       payload.title.trim(),
@@ -438,6 +457,7 @@ function createProject(payload) {
       (payload.challenge || '').trim(),
       payload.summary.trim(),
       (payload.outcome || '').trim(),
+      JSON.stringify(deliverables),
       JSON.stringify(tags),
       payload.featured ? 1 : 0,
       Number.isFinite(payload.sortOrder) ? payload.sortOrder : maxOrder + 1
@@ -452,10 +472,13 @@ function updateProject(id, payload) {
   const tags = Array.isArray(payload.tags)
     ? payload.tags.map((t) => String(t).trim()).filter(Boolean)
     : safeJsonParse(existing.tags, []);
+  const deliverables = Array.isArray(payload.deliverables)
+    ? payload.deliverables.map((d) => String(d).trim()).filter(Boolean)
+    : safeJsonParse(existing.deliverables, []);
 
   db.prepare(
     `UPDATE projects
-     SET title = ?, category = ?, impact = ?, challenge = ?, summary = ?, outcome = ?, tags = ?, featured = ?
+     SET title = ?, category = ?, impact = ?, challenge = ?, summary = ?, outcome = ?, deliverables = ?, tags = ?, featured = ?
      WHERE id = ?`
   ).run(
     (payload.title ?? existing.title).trim(),
@@ -464,6 +487,7 @@ function updateProject(id, payload) {
     (payload.challenge ?? existing.challenge ?? '').trim(),
     (payload.summary ?? existing.summary).trim(),
     (payload.outcome ?? existing.outcome ?? '').trim(),
+    JSON.stringify(deliverables),
     JSON.stringify(tags),
     payload.featured !== undefined ? (payload.featured ? 1 : 0) : existing.featured,
     id

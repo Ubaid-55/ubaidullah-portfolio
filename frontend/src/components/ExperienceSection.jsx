@@ -47,6 +47,14 @@ export default function ExperienceSection({ experiences }) {
 
               {exp.summary && <p className="timeline-summary">{exp.summary}</p>}
 
+              {exp.focusAreas && exp.focusAreas.length > 0 && (
+                <div className="tag-row" style={{ marginBottom: 14 }}>
+                  {exp.focusAreas.map((area) => (
+                    <span className="tag" key={area}>{area}</span>
+                  ))}
+                </div>
+              )}
+
               <ul className="highlight-list">
                 {(exp.highlights || []).map((item, idx) => (
                   <li key={idx}>{item}</li>

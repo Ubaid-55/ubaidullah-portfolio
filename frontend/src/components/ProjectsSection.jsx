@@ -82,6 +82,16 @@ export default function ProjectsSection({ projects }) {
                         {project.outcome}
                       </div>
                     )}
+                    {project.deliverables && project.deliverables.length > 0 && (
+                      <div className="case-block">
+                        <span className="case-block-label">Key Deliverables &amp; Scope</span>
+                        <ul className="deliverables-list">
+                          {project.deliverables.map((item, idx) => (
+                            <li key={idx}>{item}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
                   </div>
                 </div>
 

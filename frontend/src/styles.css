@@ -883,6 +883,29 @@ button, input, textarea, select {
   color: var(--emerald-300);
 }
 
+.deliverables-list {
+  list-style: none;
+  display: grid;
+  gap: 5px;
+  margin-top: 4px;
+}
+
+.deliverables-list li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 0.84rem;
+  color: #cfe4dc;
+}
+
+.deliverables-list li::before {
+  content: '›';
+  position: absolute;
+  left: 0;
+  top: -1px;
+  color: var(--emerald-400);
+  font-weight: 700;
+}
+
 .tag-row {
   display: flex;
   flex-wrap: wrap;
