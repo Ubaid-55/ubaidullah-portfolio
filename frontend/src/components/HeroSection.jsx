@@ -8,12 +8,13 @@ import {
   Wrench,
   ShieldCheck,
   Bot,
-  Send
+  Send,
+  ArrowDownRight
 } from 'lucide-react';
 
 export default function HeroSection({ profile, metrics, onOpenResume }) {
   return (
-    <section id="top" className="hero">
+    <section id="top" className="hero band-dark">
       <div className="container">
         <div className="hero-grid">
           <div>
@@ -29,10 +30,11 @@ export default function HeroSection({ profile, metrics, onOpenResume }) {
             <div className="hero-cta-row">
               <a href="#contact" className="btn btn-primary">
                 <Send size={16} />
-                Get in Touch
+                Discuss an Opportunity
               </a>
               <a href="#projects" className="btn btn-secondary">
-                Explore Engineering Work
+                <ArrowDownRight size={16} />
+                View Real Case Studies
               </a>
               <button type="button" className="btn btn-ghost" onClick={onOpenResume}>
                 Printable CV
@@ -75,7 +77,7 @@ export default function HeroSection({ profile, metrics, onOpenResume }) {
               </div>
               <div className="hero-profile-info">
                 <h3>{profile.fullName}</h3>
-                <div className="hero-profile-degree">B.E. Electrical &amp; Electronics</div>
+                <div className="hero-profile-degree">B.E. Electrical &amp; Electronics Engineering</div>
                 <div className="hero-profile-badges">
                   <span className="badge badge-emerald">11+ Yrs Exp</span>
                   <span className="badge badge-slate">ISO &amp; LWG Auditor</span>
@@ -83,34 +85,34 @@ export default function HeroSection({ profile, metrics, onOpenResume }) {
               </div>
             </div>
 
-            <div className="hero-card-title">Core Operational Pillars</div>
+            <div className="hero-card-title">At a Glance — What I Deliver</div>
             <div className="pillar-list">
               <div className="pillar-item">
-                <div className="pillar-icon"><Factory size={18} /></div>
+                <div className="pillar-icon"><Factory size={17} /></div>
                 <div>
-                  <h4>Greenfield &amp; ETP/ZLD Execution</h4>
-                  <p>AutoCAD master layouts, Civil &amp; MEP coordination, machinery erection, and zero-liquid-discharge commissioning.</p>
+                  <h4>New Factory Construction &amp; Water Recycling</h4>
+                  <p>AutoCAD floor layouts, Civil &amp; MEP utilities, machine commissioning, and ETP/ZLD treatment plants.</p>
                 </div>
               </div>
               <div className="pillar-item">
-                <div className="pillar-icon"><Wrench size={18} /></div>
+                <div className="pillar-icon"><Wrench size={17} /></div>
                 <div>
-                  <h4>Maintenance &amp; Procure-to-Pay</h4>
-                  <p>Preventive maintenance, vendor sourcing, spares inventory discipline, and measurable utility energy savings.</p>
+                  <h4>Maintenance &amp; Cost-Controlled Purchasing</h4>
+                  <p>Preventive maintenance programs, vendor negotiation, spare-parts control, and utility energy savings.</p>
                 </div>
               </div>
               <div className="pillar-item">
-                <div className="pillar-icon"><ShieldCheck size={18} /></div>
+                <div className="pillar-icon"><ShieldCheck size={17} /></div>
                 <div>
-                  <h4>ISO &amp; LWG Audit Leadership</h4>
-                  <p>Lead Internal Auditor across ISO 9001, 14001, 45001, SA 8000, and Leather Working Group standards.</p>
+                  <h4>International Audit Readiness</h4>
+                  <p>Lead Internal Auditor for Quality (ISO 9001), Environment (14001), Safety (45001), SA 8000 &amp; LWG.</p>
                 </div>
               </div>
               <div className="pillar-item">
-                <div className="pillar-icon"><Bot size={18} /></div>
+                <div className="pillar-icon"><Bot size={17} /></div>
                 <div>
-                  <h4>Supporting AI &amp; Automation Edge</h4>
-                  <p>n8n workflows, RAG agents, invoice extraction, and Power BI dashboards for digital operational speed.</p>
+                  <h4>Practical AI &amp; Digital Automation</h4>
+                  <p>Automated vendor invoice reading, WhatsApp sales assistants, n8n workflows, and Power BI reporting.</p>
                 </div>
               </div>
             </div>

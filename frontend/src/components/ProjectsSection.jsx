@@ -12,18 +12,18 @@ export default function ProjectsSection({ projects }) {
   }, [projects, activeFilter]);
 
   return (
-    <section id="projects" className="section">
+    <section id="projects" className="section band-dark-alt">
       <div className="container">
         <div className="section-header">
           <div>
             <div className="eyebrow">
               <Layers size={14} />
-              Delivered Projects &amp; Systems
+              Delivered Case Studies
             </div>
-            <h2 className="section-title">Execution Across Plant Floor &amp; Automation</h2>
+            <h2 className="section-title">Real Problems Solved on the Plant Floor &amp; Beyond</h2>
             <p className="section-subtitle">
-              Major capital engineering, environmental compliance, and energy projects alongside
-              supporting AI workflow systems.
+              Each initiative below breaks down the business challenge, the engineering or automation
+              action taken, and the measurable result achieved.
             </p>
           </div>
 
@@ -55,7 +55,7 @@ export default function ProjectsSection({ projects }) {
                     {project.featured && (
                       <span className="badge badge-amber">
                         <Star size={11} />
-                        Featured
+                        Key Impact
                       </span>
                     )}
                   </div>
@@ -64,7 +64,25 @@ export default function ProjectsSection({ projects }) {
                   {project.impact && (
                     <div className="project-impact">{project.impact}</div>
                   )}
-                  <p className="project-summary">{project.summary}</p>
+
+                  <div className="case-blocks">
+                    {project.challenge && (
+                      <div className="case-block">
+                        <span className="case-block-label">The Challenge</span>
+                        {project.challenge}
+                      </div>
+                    )}
+                    <div className="case-block">
+                      <span className="case-block-label">What Was Built / Led</span>
+                      {project.summary}
+                    </div>
+                    {project.outcome && (
+                      <div className="case-block case-block-outcome">
+                        <span className="case-block-label">Business Outcome</span>
+                        {project.outcome}
+                      </div>
+                    )}
+                  </div>
                 </div>
 
                 <div className="tag-row">

@@ -2,6 +2,14 @@ import React, { useState } from 'react';
 import { Mail, Phone, MapPin, Linkedin, Send, CheckCircle2 } from 'lucide-react';
 import { api } from '../api';
 
+const BEST_FIT_ROLES = [
+  'Plant & Factory Operations',
+  'Project & Maintenance Lead',
+  'Industrial Procurement Manager',
+  'ETP / ZLD & Utility Engineering',
+  'AI Workflow Automation'
+];
+
 export default function ContactSection({ profile, onInquirySubmitted }) {
   const [form, setForm] = useState({
     name: '',
@@ -21,7 +29,7 @@ export default function ContactSection({ profile, onInquirySubmitted }) {
       const res = await api.submitInquiry(form);
       setFeedback({
         type: 'success',
-        text: 'Thank you! Your inquiry has been saved and will be reviewed shortly.'
+        text: 'Thank you! Your message has been received and saved for review.'
       });
       setForm({ name: '', email: '', company: '', subject: '', message: '' });
       if (onInquirySubmitted) onInquirySubmitted(res.inquiry);
@@ -33,7 +41,7 @@ export default function ContactSection({ profile, onInquirySubmitted }) {
   }
 
   return (
-    <section id="contact" className="section">
+    <section id="contact" className="section band-light">
       <div className="container">
         <div className="section-header">
           <div>
@@ -41,20 +49,20 @@ export default function ContactSection({ profile, onInquirySubmitted }) {
               <Mail size={14} />
               Connect &amp; Inquiries
             </div>
-            <h2 className="section-title">Start a Conversation</h2>
+            <h2 className="section-title">Let’s Talk About Your Facility or Team</h2>
             <p className="section-subtitle">
-              Available for Project &amp; Maintenance Engineering, Plant Operations, and
-              Procurement leadership roles, as well as industrial automation consulting.
+              Whether you are hiring for plant leadership, planning a factory expansion, or looking
+              to cut energy, maintenance, and purchasing bottlenecks, reach out directly below.
             </p>
           </div>
         </div>
 
         <div className="contact-grid">
           <div className="contact-card">
-            <h3>Direct Contact</h3>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', marginTop: 6 }}>
-              Reach out directly via phone, email, or LinkedIn, or leave a structured inquiry
-              using the form.
+            <h3 style={{ color: '#ffffff', fontSize: '1.25rem' }}>Direct Contact</h3>
+            <p style={{ color: 'var(--dark-subtext)', fontSize: '0.92rem', marginTop: 6 }}>
+              Call, email, or connect on LinkedIn anytime—or use the form to send structured role or
+              project details.
             </p>
 
             <div className="contact-links">
@@ -77,7 +85,7 @@ export default function ContactSection({ profile, onInquirySubmitted }) {
               <div className="contact-row">
                 <span className="contact-icon"><MapPin size={17} /></span>
                 <div>
-                  <div className="contact-label">Location</div>
+                  <div className="contact-label">Base Location</div>
                   <div className="contact-value">{profile.location}</div>
                 </div>
               </div>
@@ -95,10 +103,28 @@ export default function ContactSection({ profile, onInquirySubmitted }) {
                 </div>
               </a>
             </div>
+
+            <div className="fit-box">
+              <div className="fit-title">Best-Fit Opportunities</div>
+              <div className="tag-row">
+                {BEST_FIT_ROLES.map((role) => (
+                  <span
+                    key={role}
+                    className="badge badge-emerald"
+                    style={{ fontFamily: 'Inter, sans-serif', fontWeight: 500 }}
+                  >
+                    {role}
+                  </span>
+                ))}
+              </div>
+            </div>
           </div>
 
           <div className="form-card">
-            <h3 style={{ marginBottom: 14 }}>Send an Inquiry</h3>
+            <h3 style={{ marginBottom: 6, fontSize: '1.25rem' }}>Send a Message</h3>
+            <p style={{ color: 'var(--light-subtext)', fontSize: '0.9rem', marginBottom: 18 }}>
+              Share a few details about your role, plant challenge, or project scope.
+            </p>
             <form className="form-grid" onSubmit={handleSubmit}>
               <div className="form-row-2">
                 <div className="field">

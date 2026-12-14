@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { FileCheck2 } from 'lucide-react';
+import { CheckCircle2, Compass } from 'lucide-react';
 import { api } from './api';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
@@ -43,7 +43,7 @@ export default function App() {
 
   if (loading) {
     return (
-      <div className="container" style={{ padding: '80px 24px', textAlign: 'center', color: 'var(--text-secondary)' }}>
+      <div className="container" style={{ padding: '80px 24px', textAlign: 'center', color: 'var(--dark-subtext)' }}>
         Loading portfolio...
       </div>
     );
@@ -60,6 +60,7 @@ export default function App() {
   }
 
   const newInquiryCount = inquiries.filter((i) => i.status === 'new').length;
+  const valuePillars = portfolio.valuePillars || [];
 
   return (
     <div>
@@ -78,25 +79,49 @@ export default function App() {
             onOpenResume={() => setShowResume(true)}
           />
 
-          <section id="overview" className="section">
+          <section id="overview" className="section band-light">
             <div className="container">
               <div className="section-header">
                 <div>
                   <div className="eyebrow">
-                    <FileCheck2 size={14} />
-                    Executive Overview
+                    <Compass size={14} />
+                    Plain-English Overview
                   </div>
                   <h2 className="section-title">
-                    Industrial Rigor Meets Modern Operational Intelligence
+                    How I Help Factories Run Safer, Leaner, and Smarter
                   </h2>
+                  <p className="section-subtitle">
+                    A clear summary of my engineering background, everyday impact on the plant floor,
+                    and how digital automation supports modern operations.
+                  </p>
                 </div>
               </div>
 
-              <div className="summary-box">
+              <div className="overview-story">
                 {(portfolio.profile.summaryParagraphs || []).map((para, idx) => (
                   <p key={idx}>{para}</p>
                 ))}
               </div>
+
+              {valuePillars.length > 0 && (
+                <div className="value-grid">
+                  {valuePillars.map((pillar) => (
+                    <article className="value-card" key={pillar.id}>
+                      <span className="value-step">{pillar.step}</span>
+                      <h3>{pillar.title}</h3>
+                      <p className="value-summary">{pillar.plainSummary}</p>
+                      <ul className="value-points">
+                        {(pillar.points || []).map((pt, i) => (
+                          <li key={i}>
+                            <CheckCircle2 size={15} />
+                            <span>{pt}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </article>
+                  ))}
+                </div>
+              )}
             </div>
           </section>
 
@@ -124,10 +149,10 @@ export default function App() {
       <footer className="footer no-print">
         <div className="container footer-inner">
           <span>
-            &copy; {new Date().getFullYear()} {portfolio.profile.fullName}. All rights reserved.
+            &copy; {new Date().getFullYear()} {portfolio.profile.fullName}. Built for clarity &amp; real-world impact.
           </span>
           <span>
-            {portfolio.profile.location} • {portfolio.profile.email}
+            {portfolio.profile.location} • {portfolio.profile.phone} • {portfolio.profile.email}
           </span>
         </div>
       </footer>

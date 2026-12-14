@@ -3,7 +3,7 @@ import { Briefcase, Calendar, MapPin } from 'lucide-react';
 
 export default function ExperienceSection({ experiences }) {
   return (
-    <section id="experience" className="section">
+    <section id="experience" className="section band-light">
       <div className="container">
         <div className="section-header">
           <div>
@@ -11,10 +11,10 @@ export default function ExperienceSection({ experiences }) {
               <Briefcase size={14} />
               Career Progression
             </div>
-            <h2 className="section-title">11+ Years of Industrial &amp; Technical Experience</h2>
+            <h2 className="section-title">11+ Years of Progressive Plant &amp; Project Ownership</h2>
             <p className="section-subtitle">
-              Progressive ownership from plant maintenance engineering to leading greenfield factory
-              construction, ETP/ZLD commissioning, procurement, and internal compliance audits.
+              From hands-on machinery maintenance and spare-parts buying to leading greenfield
+              factory builds, environmental treatment plants, and international compliance audits.
             </p>
           </div>
         </div>
@@ -24,6 +24,9 @@ export default function ExperienceSection({ experiences }) {
             <article className="timeline-card" key={exp.id}>
               <div className="timeline-head">
                 <div>
+                  <span className="badge badge-emerald-light" style={{ marginBottom: 8 }}>
+                    {exp.category}
+                  </span>
                   <h3 className="timeline-role">{exp.role}</h3>
                   <div className="timeline-company">{exp.company}</div>
                 </div>

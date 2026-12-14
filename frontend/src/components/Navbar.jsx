@@ -27,13 +27,16 @@ export default function Navbar({
               className="brand-avatar"
             />
           </span>
-          <span>Ubaidullah Ghousudeen</span>
+          <span>
+            Ubaidullah Ghousudeen
+            <span className="brand-subtitle">Plant Operations &amp; Engineering Leader</span>
+          </span>
         </a>
 
         {view === 'portfolio' ? (
           <nav className="nav-links" aria-label="Primary navigation">
-            <a className="nav-link" href="#overview">Overview</a>
-            <a className="nav-link" href="#projects">Projects</a>
+            <a className="nav-link" href="#overview">How I Help</a>
+            <a className="nav-link" href="#projects">Case Studies</a>
             <a className="nav-link" href="#experience">Experience</a>
             <a className="nav-link" href="#skills">Skills &amp; Audits</a>
             <a className="nav-link" href="#contact">Contact</a>

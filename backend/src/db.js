@@ -2,8 +2,10 @@ const path = require('path');
 const fs = require('fs');
 const { DatabaseSync } = require('node:sqlite');
 const {
+  SEED_VERSION,
   SEED_PROFILE,
   SEED_METRICS,
+  SEED_VALUE_PILLARS,
   SEED_EXPERIENCES,
   SEED_PROJECTS,
   SEED_SKILL_GROUPS,
@@ -23,9 +25,21 @@ if (!fs.existsSync(DATA_DIR)) {
 const DB_PATH = path.join(DATA_DIR, 'portfolio.db');
 const db = new DatabaseSync(DB_PATH);
 
+function ensureColumn(tableName, columnName, columnDef) {
+  const cols = db.prepare(`PRAGMA table_info(${tableName})`).all();
+  if (!cols.some((c) => c.name === columnName)) {
+    db.exec(`ALTER TABLE ${tableName} ADD COLUMN ${columnName} ${columnDef}`);
+  }
+}
+
 function initDatabase() {
   db.exec(`
     PRAGMA journal_mode = WAL;
+
+    CREATE TABLE IF NOT EXISTS app_meta (
+      key TEXT PRIMARY KEY,
+      value TEXT NOT NULL
+    );
 
     CREATE TABLE IF NOT EXISTS profile (
       id INTEGER PRIMARY KEY CHECK (id = 1),
@@ -49,6 +63,15 @@ function initDatabase() {
       sort_order INTEGER NOT NULL DEFAULT 0
     );
 
+    CREATE TABLE IF NOT EXISTS value_pillars (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      step TEXT NOT NULL,
+      title TEXT NOT NULL,
+      plain_summary TEXT NOT NULL,
+      points TEXT NOT NULL,
+      sort_order INTEGER NOT NULL DEFAULT 0
+    );
+
     CREATE TABLE IF NOT EXISTS experiences (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       role TEXT NOT NULL,
@@ -68,7 +91,9 @@ function initDatabase() {
       title TEXT NOT NULL,
       category TEXT NOT NULL,
       impact TEXT NOT NULL,
+      challenge TEXT NOT NULL DEFAULT '',
       summary TEXT NOT NULL,
+      outcome TEXT NOT NULL DEFAULT '',
       tags TEXT NOT NULL,
       featured INTEGER NOT NULL DEFAULT 0,
       sort_order INTEGER NOT NULL DEFAULT 0,
@@ -78,6 +103,7 @@ function initDatabase() {
     CREATE TABLE IF NOT EXISTS skill_groups (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       category TEXT NOT NULL,
+      description TEXT NOT NULL DEFAULT '',
       items TEXT NOT NULL,
       sort_order INTEGER NOT NULL DEFAULT 0
     );
@@ -87,6 +113,7 @@ function initDatabase() {
       title TEXT NOT NULL,
       issuer TEXT NOT NULL,
       category TEXT NOT NULL,
+      description TEXT NOT NULL DEFAULT '',
       sort_order INTEGER NOT NULL DEFAULT 0
     );
 
@@ -110,12 +137,32 @@ function initDatabase() {
     );
   `);
 
-  seedIfEmpty();
+  // Safe migrations for pre-existing databases
+  ensureColumn('projects', 'challenge', "TEXT NOT NULL DEFAULT ''");
+  ensureColumn('projects', 'outcome', "TEXT NOT NULL DEFAULT ''");
+  ensureColumn('skill_groups', 'description', "TEXT NOT NULL DEFAULT ''");
+  ensureColumn('certifications', 'description', "TEXT NOT NULL DEFAULT ''");
+
+  seedOrUpgrade();
 }
 
-function seedIfEmpty() {
-  const existingProfile = db.prepare('SELECT id FROM profile WHERE id = 1').get();
-  if (!existingProfile) {
+function seedOrUpgrade() {
+  const versionRow = db.prepare("SELECT value FROM app_meta WHERE key = 'seed_version'").get();
+  const profileCount = db.prepare('SELECT COUNT(*) AS count FROM profile').get().count;
+
+  if (profileCount === 0 || !versionRow || versionRow.value !== SEED_VERSION) {
+    // Refresh portfolio content to latest seed version while preserving visitor inquiries
+    db.exec(`
+      DELETE FROM profile;
+      DELETE FROM metrics;
+      DELETE FROM value_pillars;
+      DELETE FROM experiences;
+      DELETE FROM projects;
+      DELETE FROM skill_groups;
+      DELETE FROM certifications;
+      DELETE FROM education;
+    `);
+
     db.prepare(
       `INSERT INTO profile (id, full_name, headline, sub_headline, location, phone, email, linkedin, availability, summary_paragraphs)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
@@ -131,20 +178,21 @@ function seedIfEmpty() {
       SEED_PROFILE.availability,
       JSON.stringify(SEED_PROFILE.summaryParagraphs)
     );
-  }
 
-  const metricCount = db.prepare('SELECT COUNT(*) AS count FROM metrics').get().count;
-  if (metricCount === 0) {
     const insertMetric = db.prepare(
       'INSERT INTO metrics (value, label, detail, sort_order) VALUES (?, ?, ?, ?)'
     );
     SEED_METRICS.forEach((m, index) => {
       insertMetric.run(m.value, m.label, m.detail, index + 1);
     });
-  }
 
-  const expCount = db.prepare('SELECT COUNT(*) AS count FROM experiences').get().count;
-  if (expCount === 0) {
+    const insertPillar = db.prepare(
+      'INSERT INTO value_pillars (step, title, plain_summary, points, sort_order) VALUES (?, ?, ?, ?, ?)'
+    );
+    SEED_VALUE_PILLARS.forEach((p, index) => {
+      insertPillar.run(p.step, p.title, p.plainSummary, JSON.stringify(p.points), index + 1);
+    });
+
     const insertExp = db.prepare(
       `INSERT INTO experiences (role, company, location, period, duration, category, summary, highlights, sort_order)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
@@ -162,55 +210,50 @@ function seedIfEmpty() {
         exp.sortOrder
       );
     });
-  }
 
-  const projCount = db.prepare('SELECT COUNT(*) AS count FROM projects').get().count;
-  if (projCount === 0) {
     const insertProj = db.prepare(
-      `INSERT INTO projects (title, category, impact, summary, tags, featured, sort_order)
-       VALUES (?, ?, ?, ?, ?, ?, ?)`
+      `INSERT INTO projects (title, category, impact, challenge, summary, outcome, tags, featured, sort_order)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
     );
     SEED_PROJECTS.forEach((proj) => {
       insertProj.run(
         proj.title,
         proj.category,
         proj.impact,
+        proj.challenge || '',
         proj.summary,
+        proj.outcome || '',
         JSON.stringify(proj.tags),
         proj.featured ? 1 : 0,
         proj.sortOrder
       );
     });
-  }
 
-  const skillCount = db.prepare('SELECT COUNT(*) AS count FROM skill_groups').get().count;
-  if (skillCount === 0) {
     const insertSkill = db.prepare(
-      'INSERT INTO skill_groups (category, items, sort_order) VALUES (?, ?, ?)'
+      'INSERT INTO skill_groups (category, description, items, sort_order) VALUES (?, ?, ?, ?)'
     );
     SEED_SKILL_GROUPS.forEach((sg, index) => {
-      insertSkill.run(sg.category, JSON.stringify(sg.items), index + 1);
+      insertSkill.run(sg.category, sg.description || '', JSON.stringify(sg.items), index + 1);
     });
-  }
 
-  const certCount = db.prepare('SELECT COUNT(*) AS count FROM certifications').get().count;
-  if (certCount === 0) {
     const insertCert = db.prepare(
-      'INSERT INTO certifications (title, issuer, category, sort_order) VALUES (?, ?, ?, ?)'
+      'INSERT INTO certifications (title, issuer, category, description, sort_order) VALUES (?, ?, ?, ?, ?)'
     );
     SEED_CERTIFICATIONS.forEach((c, index) => {
-      insertCert.run(c.title, c.issuer, c.category, index + 1);
+      insertCert.run(c.title, c.issuer, c.category, c.description || '', index + 1);
     });
-  }
 
-  const eduCount = db.prepare('SELECT COUNT(*) AS count FROM education').get().count;
-  if (eduCount === 0) {
     const insertEdu = db.prepare(
       'INSERT INTO education (degree, institution, period, location) VALUES (?, ?, ?, ?)'
     );
     SEED_EDUCATION.forEach((e) => {
       insertEdu.run(e.degree, e.institution, e.period, e.location);
     });
+
+    db.prepare(
+      `INSERT INTO app_meta (key, value) VALUES ('seed_version', ?)
+       ON CONFLICT(key) DO UPDATE SET value = excluded.value`
+    ).run(SEED_VERSION);
   }
 }
 
@@ -278,6 +321,17 @@ function updateProfile(data) {
 
 function getMetrics() {
   return db.prepare('SELECT id, value, label, detail FROM metrics ORDER BY sort_order ASC, id ASC').all();
+}
+
+function getValuePillars() {
+  const rows = db.prepare('SELECT * FROM value_pillars ORDER BY sort_order ASC, id ASC').all();
+  return rows.map((r) => ({
+    id: r.id,
+    step: r.step,
+    title: r.title,
+    plainSummary: r.plain_summary,
+    points: safeJsonParse(r.points, [])
+  }));
 }
 
 function getExperiences() {
@@ -358,7 +412,9 @@ function getProjects() {
     title: r.title,
     category: r.category,
     impact: r.impact,
+    challenge: r.challenge || '',
     summary: r.summary,
+    outcome: r.outcome || '',
     tags: safeJsonParse(r.tags, []),
     featured: Boolean(r.featured),
     sortOrder: r.sort_order
@@ -372,14 +428,16 @@ function createProject(payload) {
     : [];
   const result = db
     .prepare(
-      `INSERT INTO projects (title, category, impact, summary, tags, featured, sort_order)
-       VALUES (?, ?, ?, ?, ?, ?, ?)`
+      `INSERT INTO projects (title, category, impact, challenge, summary, outcome, tags, featured, sort_order)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
     )
     .run(
       payload.title.trim(),
       (payload.category || 'Industrial Engineering').trim(),
       (payload.impact || '').trim(),
+      (payload.challenge || '').trim(),
       payload.summary.trim(),
+      (payload.outcome || '').trim(),
       JSON.stringify(tags),
       payload.featured ? 1 : 0,
       Number.isFinite(payload.sortOrder) ? payload.sortOrder : maxOrder + 1
@@ -397,13 +455,15 @@ function updateProject(id, payload) {
 
   db.prepare(
     `UPDATE projects
-     SET title = ?, category = ?, impact = ?, summary = ?, tags = ?, featured = ?
+     SET title = ?, category = ?, impact = ?, challenge = ?, summary = ?, outcome = ?, tags = ?, featured = ?
      WHERE id = ?`
   ).run(
     (payload.title ?? existing.title).trim(),
     (payload.category ?? existing.category).trim(),
     (payload.impact ?? existing.impact).trim(),
+    (payload.challenge ?? existing.challenge ?? '').trim(),
     (payload.summary ?? existing.summary).trim(),
+    (payload.outcome ?? existing.outcome ?? '').trim(),
     JSON.stringify(tags),
     payload.featured !== undefined ? (payload.featured ? 1 : 0) : existing.featured,
     id
@@ -421,13 +481,14 @@ function getSkillGroups() {
   return rows.map((r) => ({
     id: r.id,
     category: r.category,
+    description: r.description || '',
     items: safeJsonParse(r.items, [])
   }));
 }
 
 function getCertifications() {
   return db
-    .prepare('SELECT id, title, issuer, category FROM certifications ORDER BY sort_order ASC, id ASC')
+    .prepare('SELECT id, title, issuer, category, description FROM certifications ORDER BY sort_order ASC, id ASC')
     .all();
 }
 
@@ -439,6 +500,7 @@ function getPortfolioSnapshot() {
   return {
     profile: getProfile(),
     metrics: getMetrics(),
+    valuePillars: getValuePillars(),
     experiences: getExperiences(),
     projects: getProjects(),
     skillGroups: getSkillGroups(),

@@ -1,19 +1,21 @@
+const SEED_VERSION = '2.0';
+
 const SEED_PROFILE = {
   id: 1,
   fullName: 'Ubaidullah Ghousudeen',
-  headline: 'Engineering Leader — Plant Operations, Maintenance, Procurement & Project Execution',
+  headline: 'Engineering Leader — Building Factories, Cutting Plant Costs & Automating Workflows',
   subHeadline:
-    'Electrical & Electronics Engineer (11+ Years) | Greenfield Facility Execution, ETP/ZLD & Energy Optimization | Supporting Edge in AI Agents & Workflow Automation',
+    'Electrical & Electronics Engineer with 11+ years of hands-on leadership in factory construction, water recycling (ETP/ZLD), preventive maintenance, and smart purchasing — complemented by practical AI workflow automation.',
   location: 'Guduvanchery, Greater Chennai Area, Tamil Nadu, India',
   phone: '+91 97909 89126',
   email: 'ubaifocus@gmail.com',
   linkedin: 'https://www.linkedin.com/in/ubaidullah-ghousudeen-5a70b0134',
   availability:
-    'Open to Project & Maintenance Engineering, Plant/Factory Operations, and Industrial Procurement leadership roles.',
+    'Open to Plant Operations, Project & Maintenance Engineering, and Industrial Procurement leadership roles.',
   summaryParagraphs: [
-    'Electrical & Electronics Engineer with 11+ years of hands-on leadership across industrial maintenance, end-to-end procurement, and greenfield factory execution in Chennai’s leather manufacturing sector.',
-    'Proven track record designing AutoCAD master layouts, directing Civil & MEP workstreams, commissioning production machinery and ETP/ZLD environmental plants, and serving as Lead Internal Auditor for ISO (9001, 14001, 45001), SA 8000, and LWG certifications.',
-    'Combines deep plant-floor reliability and cost discipline with modern software and AI workflow automation (Python, RAG, n8n, WhatsApp sales agents, invoice extraction, and Power BI) to streamline industrial and operational workflows.'
+    'With over 11 years on industrial plant floors across Tamil Nadu, I help manufacturing companies build new facilities from the ground up, keep heavy production machinery running reliably, and eliminate hidden waste in energy and spare-parts spending.',
+    'My work bridges hands-on engineering and business execution: I draw master factory layouts in AutoCAD, coordinate civil construction and electrical/plumbing (MEP) contractors, commission new production lines and Effluent Treatment & Zero Liquid Discharge (ETP/ZLD) water-recovery plants, and guide teams through strict international ISO (9001, 14001, 45001), SA 8000, and Leather Working Group (LWG) audits.',
+    'Alongside core industrial engineering, I bring practical software and AI automation skills—building tools like automated vendor invoice extractors, WhatsApp sales assistants, and Microsoft Power BI trackers—so teams spend less time on manual paperwork and more time on high-value operations.'
   ]
 };
 
@@ -22,25 +24,68 @@ const SEED_METRICS = [
     id: 1,
     value: '15%',
     label: 'Annual Spares Cost Saved',
-    detail: 'Cut maintenance spares & consumables procurement spend through vendor consolidation and Procure-to-Pay discipline.'
+    detail:
+      'Lowered yearly spare-parts and consumables spending by consolidating vendors, negotiating directly, and tightening purchasing controls.'
   },
   {
     id: 2,
     value: '20%',
     label: 'Fuel & Power Reduction',
-    detail: 'Lowered plant-wide fuel and electricity consumption via targeted utility upgrades and system retrofits.'
+    detail:
+      'Cut plant-wide electricity and fuel consumption through targeted equipment upgrades and utility system tuning.'
   },
   {
     id: 3,
     value: '10%',
-    label: 'Lower EB Power Demand',
-    detail: 'Reduced monthly electricity bills and maximum demand charges through harmonic mitigation and load balancing.'
+    label: 'Lower Monthly EB Bills',
+    detail:
+      'Reduced Electricity Board (EB) maximum demand charges and monthly power bills via harmonic filtering and load balancing.'
   },
   {
     id: 4,
     value: '11+ Yrs',
-    label: 'Industrial Leadership',
-    detail: 'Hands-on execution across greenfield construction, ETP/ZLD compliance, plant maintenance, and procurement.'
+    label: 'Plant & Project Leadership',
+    detail:
+      'Proven end-to-end ownership from greenfield factory blueprints and ETP/ZLD commissioning to daily maintenance and global audits.'
+  }
+];
+
+const SEED_VALUE_PILLARS = [
+  {
+    id: 1,
+    step: '01',
+    title: 'Build From Blueprint to Handover',
+    plainSummary: 'Turn empty land or expansion plans into safe, compliant, production-ready factories.',
+    points: [
+      'Design space-efficient factory master layouts in AutoCAD',
+      'Manage civil contractors, electrical, plumbing & utility (MEP) teams',
+      'Supervise machinery unloading, installation, testing & commissioning',
+      'Build Effluent Treatment (ETP) & Zero Liquid Discharge (ZLD) water plants'
+    ]
+  },
+  {
+    id: 2,
+    step: '02',
+    title: 'Run Lean, Reliable Operations',
+    plainSummary: 'Prevent costly machine breakdowns while cutting utility bills and spare-parts waste.',
+    points: [
+      'Schedule preventive & breakdown maintenance to maximize uptime',
+      'Handle end-to-end purchasing (sourcing, negotiation & payment tracking)',
+      'Cut energy waste via power quality & harmonic filtering upgrades',
+      'Deliver safety systems (CCTV & fire alarms) in-house without contractor markups'
+    ]
+  },
+  {
+    id: 3,
+    step: '03',
+    title: 'Pass Audits & Automate Paperwork',
+    plainSummary: 'Keep plants globally certified and use modern AI tools to remove manual bottlenecks.',
+    points: [
+      'Serve as Lead Internal Auditor for ISO 9001, 14001, 45001, SA 8000 & LWG',
+      'Track plant & purchasing KPIs cleanly in Microsoft Power BI',
+      'Build AI invoice extraction workflows to speed up vendor bill checks',
+      'Deploy WhatsApp sales & operations agents using n8n and RAG'
+    ]
   }
 ];
 
@@ -51,15 +96,16 @@ const SEED_EXPERIENCES = [
     location: 'Chennai, Tamil Nadu, India',
     period: 'May 2023 – March 2026',
     duration: '2 yrs 11 mos',
-    category: 'Engineering Leadership',
-    summary: 'Spearheaded greenfield tannery construction, ETP/ZLD plant development, machinery commissioning, and multi-standard audit readiness.',
+    category: 'Greenfield Projects & Plant Leadership',
+    summary:
+      'Led construction and engineering setup for a brand-new leather manufacturing facility—spanning AutoCAD layout planning, civil and utility execution, environmental water-recycling plants, machinery commissioning, maintenance leadership, and international audit readiness.',
     highlights: [
-      'Led master layout planning in AutoCAD for greenfield tannery construction, optimizing workflow and space utilization.',
-      'Scheduled and executed Civil and MEP workstreams, sourcing, negotiating with, and managing contractors across phases.',
-      'Directed unloading, erection, and commissioning of new production machinery from delivery through operational handover.',
-      'Planned and developed Effluent Treatment Plant (ETP) and Zero Liquid Discharge (ZLD) systems from concept to commissioning.',
-      'Assigned daily maintenance team tasks, oversaw preventive and breakdown programs, and managed end-to-end machinery & spares procurement.',
-      'Served as core team member and Lead Internal Auditor for ISO 9001, 14001, 45001, SA 8000, and Leather Working Group (LWG) audits.'
+      'Designed master facility layouts in AutoCAD for a new greenfield tannery, ensuring smooth material flow and maximum floor efficiency.',
+      'Scheduled and supervised Civil and Mechanical/Electrical/Plumbing (MEP) contractors across multiple parallel construction streams.',
+      'Directed safe unloading, installation, and final commissioning of new production machinery from delivery to full operation.',
+      'Planned and delivered Effluent Treatment Plant (ETP) and Zero Liquid Discharge (ZLD) systems from early concept through commissioning.',
+      'Assigned daily maintenance team duties, managed preventive maintenance schedules, and handled end-to-end machinery and spares purchasing.',
+      'Served as core team member and Lead Internal Auditor for ISO 9001, 14001, 45001, SA 8000, and Leather Working Group (LWG) compliance.'
     ],
     sortOrder: 1
   },
@@ -69,12 +115,13 @@ const SEED_EXPERIENCES = [
     location: 'Bengaluru, Karnataka, India',
     period: 'October 2022 – April 2023',
     duration: '7 mos',
-    category: 'Software & Automation',
-    summary: 'Transitioned operational problem-solving into software engineering, automated data extraction, and web application development.',
+    category: 'Software & Data Automation',
+    summary:
+      'Completed hands-on software engineering training to bridge physical plant operations with Python automation, structured web applications, and clean data workflows.',
     highlights: [
       'Completed intensive foundational training in Python and Ruby programming.',
-      'Built automated data extraction workflows using Python web scraping techniques.',
-      'Developed structured web applications with Ruby on Rails, HTML, and CSS using GitHub for version control.'
+      'Built automated web data extraction scripts using Python scraping techniques.',
+      'Developed full-stack web applications using Ruby on Rails, HTML, and CSS with GitHub version control.'
     ],
     sortOrder: 2
   },
@@ -84,13 +131,14 @@ const SEED_EXPERIENCES = [
     location: 'Chennai, Tamil Nadu, India',
     period: 'January 2022 – September 2022',
     duration: '9 mos',
-    category: 'Maintenance & Procurement',
-    summary: 'Drove plant reliability, Procure-to-Pay cost reductions, energy conservation, and in-house capital safety projects.',
+    category: 'Cost Reduction & Energy Efficiency',
+    summary:
+      'Focused on plant reliability, lowering spare-parts purchasing spend, cutting monthly electricity bills, and executing facility safety upgrades with internal teams.',
     highlights: [
-      'Coordinated maintenance of production machinery and plant utility equipment across manufacturing operations.',
-      'Streamlined end-to-end procurement of electrical, mechanical, and civil spares, cutting annual spares & consumables cost by 15%.',
-      'Delivered utility system upgrades and load optimization that cut fuel and electricity consumption by 20% and EB bills by 10%.',
-      'Executed industrial surveillance, fire alarm, and harmonic mitigation projects completely in-house.'
+      'Coordinated maintenance across core production machinery and utility equipment to keep lines running smoothly.',
+      'Streamlined purchasing of electrical, mechanical, and civil materials—reducing annual spares and consumables cost by 15%.',
+      'Implemented utility upgrades and load optimization that cut fuel and electricity consumption by 20% and lowered monthly EB power bills by 10%.',
+      'Delivered plant-wide CCTV surveillance, fire alarm, and electrical harmonic filtering projects completely in-house.'
     ],
     sortOrder: 3
   },
@@ -100,12 +148,13 @@ const SEED_EXPERIENCES = [
     location: 'Tamil Nadu, India',
     period: 'May 2013 – April 2020',
     duration: '7 yrs',
-    category: 'Plant Operations',
-    summary: 'Established core plant maintenance, reliability engineering, and technical procurement systems over seven years of continuous operations.',
+    category: 'Plant Operations & Reliability',
+    summary:
+      'Built a seven-year operational foundation managing preventive maintenance, breakdown recovery, and technical spare-parts sourcing across continuous manufacturing operations.',
     highlights: [
-      'Managed preventive, periodic, and breakdown maintenance programs across leather-processing machinery and utility lines.',
-      'Handled vendor sourcing, technical evaluation, and procurement of machinery, spares, and building maintenance materials.',
-      'Identified and executed cost-effective reliability improvements that extended equipment life without disrupting production.'
+      'Planned and executed preventive, periodic, and emergency breakdown maintenance across leather-processing machines and utilities.',
+      'Managed vendor evaluation, price negotiation, and procurement for electrical, mechanical, and civil maintenance needs.',
+      'Identified and delivered practical equipment upgrades that improved reliability and cut recurring repair costs.'
     ],
     sortOrder: 4
   }
@@ -115,60 +164,84 @@ const SEED_PROJECTS = [
   {
     title: 'Greenfield Tannery Master Layout & Commissioning',
     category: 'Industrial Engineering',
-    impact: 'End-to-end concept-to-commissioning delivery',
+    impact: 'Delivered complete factory from empty blueprint to production handover',
+    challenge:
+      'Building a new manufacturing plant requires coordinating civil works, heavy utilities, and specialized machinery on tight timelines without layout bottlenecks.',
     summary:
-      'Designed AutoCAD master facility layouts and coordinated multi-contractor Civil, MEP, and production machinery erection for a new tannery facility in Chennai.',
+      'Created AutoCAD master layouts to optimize production flow, managed multi-contractor Civil and MEP schedules, and directed machinery unloading, erection, and commissioning.',
+    outcome:
+      'Handed over a safe, workflow-optimized facility ready for full-scale manufacturing and international certification audits.',
     tags: ['AutoCAD', 'Civil & MEP', 'Contractor Management', 'Commissioning'],
     featured: 1,
     sortOrder: 1
   },
   {
-    title: 'ETP & Zero Liquid Discharge (ZLD) Plant Development',
+    title: 'ETP & Zero Liquid Discharge (ZLD) Water Recovery Plant',
     category: 'Industrial Engineering',
-    impact: 'Full environmental & LWG compliance',
+    impact: 'Full environmental compliance & water recycling readiness',
+    challenge:
+      'Leather processing requires strict wastewater treatment and near-zero liquid discharge to meet environmental laws and global buyer standards.',
     summary:
-      'Planned, engineered, and commissioned new Effluent Treatment Plant and ZLD recovery infrastructure to meet strict environmental regulations and LWG standards.',
+      'Planned, engineered, and commissioned a new Effluent Treatment Plant (ETP) and Zero Liquid Discharge (ZLD) system from initial concept through operational testing.',
+    outcome:
+      'Achieved compliant wastewater treatment and water recovery supporting ISO 14001 and Leather Working Group (LWG) audits.',
     tags: ['ETP / ZLD', 'ISO 14001', 'LWG Compliance', 'Process Utilities'],
     featured: 1,
     sortOrder: 2
   },
   {
-    title: 'Plant Energy Optimization & Harmonic Mitigation',
+    title: 'Plant Energy Optimization & Power Harmonic Filtering',
     category: 'Industrial Engineering',
-    impact: '20% fuel/power cut & 10% lower EB bills',
+    impact: '20% fuel & power cut + 10% lower monthly electricity bills',
+    challenge:
+      'Heavy industrial motors and drives create electrical harmonics and high peak power demand, driving up monthly Electricity Board (EB) charges and energy waste.',
     summary:
-      'Executed in-house harmonic mitigation, power factor correction, and utility system upgrades to lower maximum EB demand and reduce monthly energy expenditure.',
-    tags: ['Electrical Systems', 'Harmonic Mitigation', 'Energy Audit', 'Cost Reduction'],
+      'Audited plant loads, executed in-house harmonic mitigation and power factor improvements, and upgraded inefficient utility subsystems.',
+    outcome:
+      'Cut fuel and electricity consumption by 20% and reduced monthly EB demand and electricity bills by 10%.',
+    tags: ['Electrical Power', 'Harmonic Mitigation', 'Energy Savings', 'EB Demand Control'],
     featured: 1,
     sortOrder: 3
   },
   {
-    title: 'In-House Surveillance & Fire Alarm Infrastructure',
+    title: 'In-House Fire Alarm & Plant Surveillance Rollout',
     category: 'Industrial Engineering',
-    impact: 'Delivered in-house with zero external EPC markup',
+    impact: 'Zero external EPC markup while strengthening ISO 45001 safety',
+    challenge:
+      'Outsourcing facility-wide fire detection and CCTV installations to external turnkey contractors adds significant capital expense and delays.',
     summary:
-      'Engineered and deployed plant-wide CCTV surveillance and fire detection/alarm networks internally, strengthening facility safety and ISO 45001 readiness.',
-    tags: ['Fire Safety', 'Surveillance', 'ISO 45001', 'In-House Execution'],
+      'Designed, sourced components for, and supervised installation of facility-wide fire alarm networks and industrial surveillance cameras using internal teams.',
+    outcome:
+      'Completed safety and security coverage in-house at lower cost while directly supporting ISO 45001 workplace safety audits.',
+    tags: ['Fire Safety', 'Surveillance', 'ISO 45001', 'In-House Delivery'],
     featured: 0,
     sortOrder: 4
   },
   {
-    title: 'Automated Invoice Extraction Pipeline',
+    title: 'AI-Powered Vendor Invoice Extraction System',
     category: 'AI & Automation',
-    impact: 'Accelerates Procure-to-Pay verification',
+    impact: 'Eliminates manual data entry in purchasing & accounts verification',
+    challenge:
+      'Procurement and maintenance teams receive dozens of varied vendor invoices, making manual line-item entry and price checking slow and error-prone.',
     summary:
-      'Built an AI-assisted invoice extraction workflow using GenAI, structured prompting, and workflow automation to parse vendor bills and reduce manual data entry.',
-    tags: ['GenAI', 'RAG', 'n8n', 'Procure-to-Pay'],
+      'Built an automated document workflow combining Generative AI, structured prompt engineering, and n8n orchestration to read invoices and extract structured line items.',
+    outcome:
+      'Accelerates Procure-to-Pay verification and reduces human transcription errors across spare-parts purchasing.',
+    tags: ['GenAI', 'n8n Automation', 'Prompt Engineering', 'Procure-to-Pay'],
     featured: 1,
     sortOrder: 5
   },
   {
-    title: 'WhatsApp Sales & Operations Agent',
+    title: '24/7 WhatsApp Sales & Inquiry Assistant',
     category: 'AI & Automation',
-    impact: '24/7 automated query & lead handling',
+    impact: 'Instant customer responses & structured lead capture',
+    challenge:
+      'Manual handling of repetitive product and inquiry messages on WhatsApp delays customer response times outside business hours.',
     summary:
-      'Designed an autonomous conversational agent integrated with WhatsApp and workflow orchestration to qualify inquiries, retrieve product context, and log structured records.',
-    tags: ['AI Agents', 'Prompt Engineering', 'n8n', 'Automation'],
+      'Engineered an AI conversational agent using RAG (Retrieval-Augmented Generation) and n8n workflows to answer questions accurately from product context and log leads.',
+    outcome:
+      'Provides round-the-clock automated responses while routing qualified inquiries neatly for human follow-up.',
+    tags: ['AI Agents', 'RAG', 'WhatsApp', 'n8n Workflows'],
     featured: 1,
     sortOrder: 6
   }
@@ -176,42 +249,46 @@ const SEED_PROJECTS = [
 
 const SEED_SKILL_GROUPS = [
   {
-    category: 'Plant & Project Execution',
+    category: 'Factory Construction & Project Execution',
+    description: 'Taking industrial projects from AutoCAD blueprints through civil work, utilities, and machine startup.',
     items: [
       'AutoCAD Master Layout Design',
       'Greenfield Factory Construction',
       'Civil & MEP Coordination',
       'Machinery Erection & Commissioning',
-      'ETP & ZLD Plant Engineering'
+      'ETP & ZLD Water Plant Engineering'
     ]
   },
   {
-    category: 'Maintenance & Procurement',
+    category: 'Plant Maintenance & Smart Purchasing',
+    description: 'Keeping production equipment reliable while cutting spare-parts and utility costs.',
     items: [
       'Preventive & Breakdown Maintenance',
       'End-to-End Procure-to-Pay',
-      'Vendor Sourcing & Negotiation',
+      'Vendor Sourcing & Price Negotiation',
       'Spares & Inventory Cost Control',
-      'Energy & Harmonic Mitigation'
+      'Harmonic Filtering & Energy Audits'
     ]
   },
   {
-    category: 'Quality, Safety & Audits',
+    category: 'Global Quality, Safety & Sustainability Audits',
+    description: 'Preparing teams and documentation to pass rigorous international manufacturing standards.',
     items: [
       'Lead Internal Auditor',
-      'ISO 9001 (Quality)',
-      'ISO 14001 (Environment)',
-      'ISO 45001 (OH&S)',
+      'ISO 9001 (Quality Management)',
+      'ISO 14001 (Environmental Systems)',
+      'ISO 45001 (Workplace Safety)',
       'SA 8000 & LWG Compliance'
     ]
   },
   {
-    category: 'AI, Analytics & Software Edge',
+    category: 'AI Automation, Analytics & Software',
+    description: 'Using modern digital tools to eliminate repetitive paperwork and visualize plant KPIs.',
     items: [
       'AI Agents & Autonomous Systems',
       'GenAI, RAG & Prompt Engineering',
       'n8n Workflow Automation',
-      'Microsoft Power BI',
+      'Microsoft Power BI Dashboards',
       'Python, Ruby on Rails, HTML & CSS'
     ]
   }
@@ -220,28 +297,33 @@ const SEED_SKILL_GROUPS = [
 const SEED_CERTIFICATIONS = [
   {
     title: 'Lead Internal Auditor — ISO 9001, 14001, 45001, SA 8000 & LWG',
-    issuer: 'Industrial Compliance & Quality Systems',
-    category: 'Engineering & Compliance'
+    issuer: 'Quality, Environment, Safety & Sustainability Standards',
+    category: 'Industrial Audits',
+    description: 'Audits factories for product quality, environmental care, worker safety, social accountability, and LWG compliance.'
   },
   {
     title: 'AI Agents & Autonomous Systems',
-    issuer: 'AI Engineering Certification',
-    category: 'AI & Automation'
+    issuer: 'Applied AI Engineering',
+    category: 'AI & Automation',
+    description: 'Designing goal-driven AI agents that connect tools, APIs, and business rules.'
   },
   {
     title: 'AI Fundamentals & Ecosystem Mastery',
     issuer: 'Generative AI Certification',
-    category: 'AI & Automation'
+    category: 'AI & Automation',
+    description: 'Practical grounding in modern LLM workflows, retrieval systems, and safe deployment.'
   },
   {
     title: 'Certified AI-Powered Data Analytics Specialist',
-    issuer: 'Data & Analytics Certification',
-    category: 'Data & Analytics'
+    issuer: 'Data & Business Intelligence',
+    category: 'Data & Analytics',
+    description: 'Turning raw operational and purchasing records into clear executive dashboards.'
   },
   {
     title: 'Career Readiness Using AI',
     issuer: 'Applied AI Productivity',
-    category: 'AI & Automation'
+    category: 'AI & Automation',
+    description: 'Applying generative AI for structured documentation, reporting, and daily operational efficiency.'
   }
 ];
 
@@ -255,8 +337,10 @@ const SEED_EDUCATION = [
 ];
 
 module.exports = {
+  SEED_VERSION,
   SEED_PROFILE,
   SEED_METRICS,
+  SEED_VALUE_PILLARS,
   SEED_EXPERIENCES,
   SEED_PROJECTS,
   SEED_SKILL_GROUPS,
